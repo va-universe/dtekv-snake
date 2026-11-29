@@ -3,10 +3,12 @@
 
 #include "globals.h"
 
-void initGrid(void);
+extern int grid[GRID_HEIGHT][GRID_WIDTH];
 
-int isInsideGrid(Position pos);
+void InitGrid(void);
 
-Position gridToPixel(Position pos);
+int IsInsideGrid(Position pos);
+
+Position GridToPixel(Position pos);
 
 #endif

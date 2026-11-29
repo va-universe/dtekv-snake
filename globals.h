@@ -11,7 +11,7 @@ typedef enum {
     EMPTY,
     SNAKE,
     APPLE
-} GRID_CELL_TYPE;
+} GridCellType;
 
 typedef struct {
     int x;
