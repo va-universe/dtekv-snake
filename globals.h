@@ -22,4 +22,11 @@ typedef enum {
     RIGHT
 } Direction;
 
+// GRID CELL TYPES
+typedef enum {
+    EMPTY,
+    SNAKE,
+    APPLE
+} GridCellType;
+
 #endif

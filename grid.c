@@ -1,0 +1,32 @@
+#include "grid.h"
+
+// The grid, (grid[y][x])
+int grid[GRID_HEIGHT][GRID_WIDTH];
+
+//Initialise every cell as EMPTY cell type
+void InitGrid(void) {
+    for (int y = 0; y < GRID_HEIGHT; y++) {
+        for (int x = 0; x < GRID_WIDTH; x++) {
+            grid[y][x] = EMPTY;
+        }
+    }
+}
+
+// Check if a position is inside the grid 
+int IsInsideGrid(Position pos) {
+    if (pos.x >= 0 && pos.x < GRID_WIDTH &&
+        pos.y >= 0 && pos.y < GRID_HEIGHT) {
+        return 1; // Inside the grid
+    }
+    return 0; // Outside the grid
+}
+
+// Convert grid position to pixel position
+Position GridToPixel(Position pos) {
+    Position pixelPos;
+
+    pixelPos.x = pos.x * SQUARE_SIZE;
+    pixelPos.y = pos.y * SQUARE_SIZE;
+
+    return pixelPos;
+}
