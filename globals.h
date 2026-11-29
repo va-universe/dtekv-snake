@@ -1,20 +1,21 @@
 #ifndef GLOBALS
 #define GLOBALS
 
+// GRID
 #define GRID_WIDTH 24
 #define GRID_HEIGHT 16
 #define SQUARE_SIZE 20
 
-struct Position {
+typedef struct {
     int x;
     int y;
-};
+} Position;
 
-enum Direction {
+typedef enum {
     UP,
     DOWN,
     LEFT,
     RIGHT
-};
+} Direction;
 
 #endif
