@@ -45,11 +45,22 @@ void MoveSnake(void) {
     }
 }
 
+// Increments the snakes length by one
 void GrowSnake(void) {
     if (length < MAX_LENGTH) {
         length++;
         body[length - 1] = body[length - 2]; // Sets new tail position to previous furthest away tail segment
     }
+}
+
+// Changes the snake's direction
+void SetSnakeDirection(Direction dir) {
+    direction = dir;
+}
+
+// Returns the position of the snake body segment
+Position GetSnakePosition(int bodyIndex) {
+    return body[bodyIndex];
 }
 
 // Returns the length of the snake

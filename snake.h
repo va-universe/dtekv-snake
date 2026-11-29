@@ -6,9 +6,9 @@
 void InitializeSnake(void);
 void MoveSnake(void);
 void GrowSnake(void);
-void ChangeSnakeDirection(Direction direction);
+void SetSnakeDirection(Direction dir);
 
-Position GetSnakePosition(int body_index);
+Position GetSnakePosition(int bodyIndex);
 int GetSnakeLength(void);
 
 #endif
