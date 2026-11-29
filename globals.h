@@ -6,12 +6,9 @@
 #define GRID_HEIGHT 16
 #define SQUARE_SIZE 20
 
-//GRID CELL TYPES
-typedef enum {
-    EMPTY,
-    SNAKE,
-    APPLE
-} GridCellType;
+// SNAKE
+#define MAX_LENGTH (GRID_WIDTH * GRID_HEIGHT)
+#define INITIAL_LENGTH 4
 
 typedef struct {
     int x;
@@ -24,5 +21,12 @@ typedef enum {
     LEFT,
     RIGHT
 } Direction;
+
+// GRID CELL TYPES
+typedef enum {
+    EMPTY,
+    SNAKE,
+    APPLE
+} GridCellType;
 
 #endif
