@@ -3,12 +3,12 @@
 
 #include "globals.h"
 
-void initialize_snake(void);
-void move_snake(void);
-void grow_snake(void);
-void change_snake_direction(Direction direction);
+void InitializeSnake(void);
+void MoveSnake(void);
+void GrowSnake(void);
+void ChangeSnakeDirection(Direction direction);
 
-Position get_snake_position(int body_index);
-int get_snake_length(void);
+Position GetSnakePosition(int body_index);
+int GetSnakeLength(void);
 
 #endif

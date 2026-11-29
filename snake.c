@@ -6,7 +6,7 @@ static Direction direction;
 static int length;
 
 // Initialize the snake's length and body
-void initialize_snake(void) {
+void InitializeSnake(void) {
     length = INITIAL_LENGTH;
 
     // HEAD
@@ -23,7 +23,7 @@ void initialize_snake(void) {
 }
 
 // Move the head and tail one tile
-void move_snake(void) {
+void MoveSnake(void) {
 
     // MOVE TAIL
     for (int i = length - 1; i > 0; i--) {
@@ -45,7 +45,7 @@ void move_snake(void) {
     }
 }
 
-void grow_snake(void) {
+void GrowSnake(void) {
     if (length < MAX_LENGTH) {
         length++;
         body[length - 1] = body[length - 2]; // Sets new tail position to previous furthest away tail segment
@@ -53,6 +53,6 @@ void grow_snake(void) {
 }
 
 // Returns the length of the snake
-int get_snake_length(void) {
+int GetSnakeLength(void) {
     return length;
 }
