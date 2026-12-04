@@ -8,7 +8,6 @@ static Position applePosition;
 // If an apple currently exists
 static int appleActive = 0;
 
-
 // Spawn an apple at a random empty cell
 int SpawnApple(void) {
 
