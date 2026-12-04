@@ -1,15 +1,12 @@
-#include <stdio.h>
+#include "game.h"
 
 int main() {
+
+    InitializeGame();
+
     while(1) {
 
-        // get input
+        UpdateGame();
 
-        // update game
-
-        // update display
-
-        printf("Hello World\n");
-        break;
     }
 }

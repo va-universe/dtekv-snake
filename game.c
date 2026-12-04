@@ -11,3 +11,33 @@ void InitializeGame(void) {
 
     isRunning = 1;
 }
+
+void UpdateGame(void) {
+    if (isRunning) {
+
+        //Input
+        MoveSnake();
+        //Check if snake inside grid
+        //Check if snake hit itself
+        //Check if snake eaten apple
+        
+        //If apple eaten
+        // Grow snake
+        // Increase Score
+        // Spawn new apple
+
+        //Update graphics
+
+    }
+}
+
+/*
+void UpdateGraphics(void) {
+    clear
+    draw
+}
+*/
+
+void EndGame(void) {
+    isRunning = 0;
+}
