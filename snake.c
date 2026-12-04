@@ -15,7 +15,7 @@ void InitializeSnake(void) {
 
     // TAIL
     for (int i = 1; i < length; i++) {
-        body[i].x = body[i - 1].x - i;
+        body[i].x = body[i - 1].x - 1;
         body[i].y = body[i - 1].y;
     }
 
