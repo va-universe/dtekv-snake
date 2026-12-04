@@ -3,7 +3,7 @@
 
 #include "globals.h"
 
-extern int grid[GRID_HEIGHT][GRID_WIDTH];
+extern GridCellType grid[GRID_HEIGHT][GRID_WIDTH];
 
 void InitGrid(void);
 

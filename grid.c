@@ -1,7 +1,7 @@
 #include "grid.h"
 
 // The grid, (grid[y][x])
-int grid[GRID_HEIGHT][GRID_WIDTH];
+GridCellType grid[GRID_HEIGHT][GRID_WIDTH];
 
 //Initialise every cell as EMPTY cell type
 void InitGrid(void) {
