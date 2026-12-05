@@ -11,4 +11,7 @@ void SetSnakeDirection(Direction dir);
 Position GetSnakePosition(int bodyIndex);
 int GetSnakeLength(void);
 
+int IsSnakeOutsideGrid(void);
+int HasHitItself(void);
+
 #endif

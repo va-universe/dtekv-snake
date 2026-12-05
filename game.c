@@ -16,11 +16,14 @@ void UpdateGame(void) {
     if (isRunning) {
 
         //Input
+
         MoveSnake();
-        //Check if snake inside grid
-        //Check if snake hit itself
+
+        if (IsSnakeOutsideGrid() || HasHitItself()) {
+            EndGame();
+        }
+
         //Check if snake eaten apple
-        
         //If apple eaten
         // Grow snake
         // Increase Score
