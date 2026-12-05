@@ -1,6 +1,7 @@
 #include "globals.h"
 #include "snake.h"
 #include "grid.h"
+#include "apples.h"
 
 int isRunning;
 
@@ -23,11 +24,14 @@ void UpdateGame(void) {
             EndGame();
         }
 
-        //Check if snake eaten apple
-        //If apple eaten
-        // Grow snake
-        // Increase Score
-        // Spawn new apple
+        Position applePos = GetApplePosition();
+        Position headPos = GetSnakePosition(0);
+        if (applePos.x == headPos.x && applePos.y == headPos.y) {
+            GrowSnake();
+            //Increase score
+            RemoveApple();
+            SpawnApple();
+        }
 
         //Update graphics
 
