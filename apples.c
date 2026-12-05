@@ -1,3 +1,8 @@
+/*
+Author: Teo Vesterlund Gallet
+Edited 2026-12-05
+*/
+
 #include <stdlib.h>
 #include "apples.h"
 #include "grid.h"

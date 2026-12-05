@@ -1,3 +1,8 @@
+/*
+Author: Teo Vesterlund Gallet
+Edited 2026-12-05
+*/
+
 #ifndef GRID_H
 #define GRID_H
 

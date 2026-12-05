@@ -1,3 +1,8 @@
+/*
+Author: Vigor Andersson
+Edited 2026-12-05
+*/
+
 #ifndef GAME
 #define GAME
 

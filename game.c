@@ -1,3 +1,8 @@
+/*
+Author: Vigor Andersson
+Edited 2026-12-05
+*/
+
 #include "globals.h"
 #include "snake.h"
 #include "grid.h"
