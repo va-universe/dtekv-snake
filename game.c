@@ -37,18 +37,8 @@ void UpdateGame(void) {
             RemoveApple();
             SpawnApple();
         }
-
-        //Update graphics
-
     }
 }
-
-/*
-void UpdateGraphics(void) {
-    clear
-    draw
-}
-*/
 
 void EndGame(void) {
     isRunning = 0;

@@ -16,4 +16,6 @@ int IsInsideGrid(Position pos);
 
 Position GridToPixel(Position pos);
 
+GridCellType GetGridType(Position pos);
+
 #endif

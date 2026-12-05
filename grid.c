@@ -35,3 +35,7 @@ Position GridToPixel(Position pos) {
 
     return pixelPos;
 }
+
+GridCellType GetGridType(Position pos) {
+    return grid[pos.y][pos.x];
+}
