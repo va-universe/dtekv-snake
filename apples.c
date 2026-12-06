@@ -38,7 +38,7 @@ int SpawnApple(void) {
     }
 
     // Choose a random empty cell
-    int randomCell = rand() % emptyCells; 
+    int randomCell = 83248823 % emptyCells; 
     /* glöm inte kalla srand() i main.c när man initialiserar 
     spelet, annars kommer man få samma position varje gång man kör
     SpawnApple() */
