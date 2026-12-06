@@ -1,3 +1,8 @@
+/*
+Author: Teo Vesterlund Gallet
+Edited 2026-12-05
+*/
+
 #include <stdlib.h>
 #include "apples.h"
 #include "grid.h"
@@ -7,7 +12,6 @@ static Position applePosition;
 
 // If an apple currently exists
 static int appleActive = 0;
-
 
 // Spawn an apple at a random empty cell
 int SpawnApple(void) {

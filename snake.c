@@ -1,5 +1,11 @@
+/*
+Author: Vigor Andersson
+Edited 2026-12-05
+*/
+
 #include "snake.h"
 #include "globals.h"
+#include "grid.h"
 
 static Position body[MAX_LENGTH];
 static Direction direction;
@@ -66,4 +72,26 @@ Position GetSnakePosition(int bodyIndex) {
 // Returns the length of the snake
 int GetSnakeLength(void) {
     return length;
+}
+
+int IsSnakeOutsideGrid(void) {
+    for (int i = 0; i < length; i++) {
+        if (!IsInsideGrid(body[i])) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
+int HasHitItself(void) {
+    for (int i = 0; i < length; i++) {
+        for (int j = 0; j < length; j++) {
+            if (i != j && body[i].x == body[j].x && body[i].y == body[j].y) {
+                return 1;
+            }
+        }
+    }
+
+    return 0;
 }

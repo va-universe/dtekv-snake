@@ -1,5 +1,15 @@
+/*
+Author: Vigor Andersson & Teo Vesterlund Gallet
+Edited 2026-12-05
+*/
+
 #ifndef GLOBALS
 #define GLOBALS
+
+//COLORS
+#define BLACK 0
+#define RED 223
+#define GREEN 29
 
 // GRID
 #define GRID_WIDTH 24

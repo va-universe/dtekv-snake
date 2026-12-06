@@ -1,3 +1,8 @@
+/*
+Author: Teo Vesterlund Gallet
+Edited 2026-12-05
+*/
+
 #include "grid.h"
 
 // The grid, (grid[y][x])
@@ -29,4 +34,8 @@ Position GridToPixel(Position pos) {
     pixelPos.y = pos.y * SQUARE_SIZE;
 
     return pixelPos;
+}
+
+GridCellType GetGridType(Position pos) {
+    return grid[pos.y][pos.x];
 }

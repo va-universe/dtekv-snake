@@ -1,15 +1,21 @@
-#include <stdio.h>
+/*
+Author: Vigor Andersson
+Edited 2026-12-05
+*/
+
+#include "game.h"
+#include "graphics.h"
 
 int main() {
+
+    volatile char *VGA = (volatile char*) 0x08000000;
+
+    InitializeGame();
+
     while(1) {
 
-        // get input
+        UpdateGame();
+        UpdateGraphics(VGA);
 
-        // update game
-
-        // update display
-
-        printf("Hello World\n");
-        break;
     }
 }
