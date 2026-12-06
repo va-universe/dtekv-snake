@@ -59,7 +59,12 @@ int main() {
 
         while(1) {
 
-            HandleInput();
+            if (isRunning) {
+                HandleInput();
+            }
+            else if (GetButtonToRestart()) {
+                break;    
+            }
 
             if (*TIMER_STATUS & 1) {
                 *TIMER_STATUS = 0;
@@ -68,12 +73,6 @@ int main() {
                     ticks = 0;
                     UpdateGame();
                     UpdateGraphics(VGA);
-                }
-            }
-
-            if (!isRunning) {
-                if (GetButtonToRestart()) {
-                    break;
                 }
             }
         }
