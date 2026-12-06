@@ -19,7 +19,15 @@ void UpdateGraphics(volatile char *VGA) {
             GridCellType gridType = GetGridType(pos);
 
             int color = WHITE;
-            if (gridType == SNAKE) {
+            if (gridType == EMPTY) {
+                if ((pos.x + pos.y) % 2 == 0) {
+                    color = LIGHT_BROWN;
+                }
+                else {
+                    color = DARK_BROWN;
+                }
+            }
+            else if (gridType == SNAKE) {
                 color = GREEN;
             }
             else if (gridType == APPLE) {
