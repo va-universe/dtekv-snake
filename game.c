@@ -8,13 +8,20 @@ Edited 2026-12-05
 #include "snake.h"
 #include "grid.h"
 #include "apples.h"
+#include "score.h"
 
 int isRunning;
+static int score;
 
 void InitializeGame(void) {
 
     InitializeSnake();
     InitGrid();
+    score = 0;
+    ShowScore(score);
+
+    AddSnakeToGrid();
+    SpawnApple();
 
     isRunning = 1;
 }
@@ -33,14 +40,15 @@ void UpdateGame(void) {
         Position headPos = GetSnakePosition(0);
         if (applePos.x == headPos.x && applePos.y == headPos.y) {
             GrowSnake();
-            //Increase score
+            score++;
+            ShowScore(score);
             RemoveApple();
-            SpawnApple();
         }
 
         ClearGrid();
         AddAppleToGrid();
         AddSnakeToGrid();
+        SpawnApple();
     }
 }
 
