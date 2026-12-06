@@ -6,4 +6,6 @@
 void InitInput(void);
 void HandleInput(void);
 
+int GetButtonToRestart(void);
+
 #endif

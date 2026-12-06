@@ -26,32 +26,37 @@ static void InitTimer(void) {
     *TIMER_CONTROL = 6;
 }
 
-
-void handle_interrupt(unsigned cause) {
-        
-}
-
 int main() {
 
     volatile char *VGA = (volatile char*) 0x08000000;
 
-    InitializeGame();
-    InitInput();
-    InitTimer();
-
-    int ticks = 0;
-
     while(1) {
 
-        HandleInput();
+        InitializeGame();
+        InitInput();
+        InitTimer();
 
-        if (*TIMER_STATUS & 1) {
-            *TIMER_STATUS = 0;
-            ticks++;
-            if (ticks >= TICKS_PER_MOVE) {
-                ticks = 0;
-                UpdateGame();
-                UpdateGraphics(VGA);
+        int ticks = 0;
+
+        int runGame = 1;
+        while(runGame) {
+
+            HandleInput();
+
+            if (*TIMER_STATUS & 1) {
+                *TIMER_STATUS = 0;
+                ticks++;
+                if (ticks >= TICKS_PER_MOVE) {
+                    ticks = 0;
+                    UpdateGame();
+                    UpdateGraphics(VGA);
+                }
+            }
+
+            if (!isRunning) {
+                if (GetButtonToRestart()) {
+                    runGame = 0;
+                }
             }
         }
     }

@@ -42,3 +42,16 @@ void HandleInput(void) {
 
     prevButton = button;
 }
+
+int GetButtonToRestart(void) {
+    int button = GetButton();
+
+    if (button && !prevButton) {
+        prevButton = button;
+        return 1;
+    }
+    
+    prevButton = button;
+
+    return 0;
+}
