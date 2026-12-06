@@ -8,7 +8,7 @@ Edited 2026-12-06
 
 #include "globals.h"
 
-void InitInput(void);
+void InitializeInput(void);
 void HandleInput(void);
 
 int GetButtonToRestart(void);

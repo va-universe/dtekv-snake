@@ -10,7 +10,7 @@ Edited 2026-12-06
 
 extern GridCellType grid[GRID_HEIGHT][GRID_WIDTH];
 
-void InitGrid(void);
+void InitializeGrid(void);
 
 int IsInsideGrid(Position pos);
 

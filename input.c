@@ -11,31 +11,48 @@ Edited 2026-12-06
 
 static int prevButton = 0;
 
-static int GetSwitch0(void) { return (*SW_ADDR) & 1; }
-static int GetButton(void)  { return (*BTN_ADDR) & 1; }
+static int GetSwitch0(void) {
+    return (*SW_ADDR) & 1;
+}
+
+static int GetButton(void) {
+    return (*BTN_ADDR) & 1;
+}
 
 static Direction TurnLeft(Direction d) {
-    if (d == UP)    return LEFT;
-    if (d == LEFT)  return DOWN;
-    if (d == DOWN)  return RIGHT;
-    return UP;                       // RIGHT
+    if (d == UP) {
+        return LEFT;
+    }
+    if (d == LEFT) {
+        return DOWN;
+    }
+    if (d == DOWN) {
+        return RIGHT;
+    }
+    return UP; // RIGHT
 }
 
 static Direction TurnRight(Direction d) {
-    if (d == UP)    return RIGHT;
-    if (d == RIGHT) return DOWN;
-    if (d == DOWN)  return LEFT;
-    return UP;                       // LEFT
+    if (d == UP) {
+        return RIGHT;
+    }
+    if (d == RIGHT) {
+        return DOWN;
+    }
+    if (d == DOWN) {
+        return LEFT;
+    }
+    return UP; // LEFT
 }
 
-void InitInput(void) {
+void InitializeInput(void) {
     prevButton = GetButton();
 }
 
 void HandleInput(void) {
     int button = GetButton();
 
-    // Only react on the press itself (0 -> 1), not while it's held
+    // Only react on the press itself (0 -> 1), not while it is held
     if (button && !prevButton) {
         Direction current = GetSnakeDirection();
         if (GetSwitch0()) {

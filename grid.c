@@ -11,7 +11,7 @@ Clear, set and get functions added by Vigor Andersson
 GridCellType grid[GRID_HEIGHT][GRID_WIDTH];
 
 //Initialise every cell as EMPTY cell type
-void InitGrid(void) {
+void InitializeGrid(void) {
     ClearGrid();
 }
 

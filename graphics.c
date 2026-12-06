@@ -7,6 +7,7 @@ Edited 2026-12-06
 #include "grid.h"
 #include "graphics.h"
 
+//Update in game graphics
 void UpdateGraphics(volatile char *VGA) {
 
     for (int y = 0; y < GRID_HEIGHT; y++) {
@@ -18,72 +19,48 @@ void UpdateGraphics(volatile char *VGA) {
 
             GridCellType gridType = GetGridType(pos);
 
-            int color = WHITE;
-            if (gridType == EMPTY || gridType == APPLE) {
-                if ((pos.x + pos.y) % 2 == 0) {
-                    color = LIGHT_BROWN;
-                }
-                else {
-                    color = DARK_BROWN;
-                }
-            }
-            else if (gridType == SNAKE) {
-                color = GREEN;
-            }
-            else if (gridType == HEAD) {
-                color = DARK_GREEN;
-            }
-
-            Position pixelPos = GridToPixel(pos);
-            if (gridType == APPLE) {
-                DrawTileWithOutline(VGA, pixelPos.x, pixelPos.y, RED, color);
-            }
-            else {
-                DrawTile(VGA, pixelPos.x, pixelPos.y, color);
-            }
+            int color = GetColor(gridType, pos);
+            DrawGameTile(VGA, pos, gridType, color);
         }
     }
-
 }
 
+//Draw menu/restart screen
 void DrawMainScreen(volatile char *VGA) {
 
     GridCellType mainGrid[GRID_HEIGHT][GRID_WIDTH];
 
+    //CREATE/DESIGN SCREEN DESIGN
     for (int y = 0; y < GRID_HEIGHT; y++) {
         for (int x = 0; x < GRID_WIDTH; x++) {
             mainGrid[y][x] = EMPTY;
         }
     }
 
-    mainGrid[2][5] = SNAKE;
-    mainGrid[2][6] = SNAKE;
-    mainGrid[2][7] = SNAKE;
-    mainGrid[2][8] = SNAKE;
-    mainGrid[2][9] = SNAKE;
-    mainGrid[2][10] = SNAKE;
+    for (int i = 5; i < 11; i++) {
+        mainGrid[2][i] = SNAKE;
+    }
 
-    mainGrid[3][5] = SNAKE;
-    mainGrid[4][5] = SNAKE;
+    for (int i = 3; i < 5; i++) {
+        mainGrid[i][5] = SNAKE;
+    }
 
-    mainGrid[5][5] = SNAKE;
-    mainGrid[5][6] = SNAKE;
-    mainGrid[5][7] = SNAKE;
-    mainGrid[5][8] = SNAKE;
-    mainGrid[5][9] = SNAKE;
-    mainGrid[5][10] = SNAKE;
+    for (int i = 5; i < 11; i++) {
+        mainGrid[5][i] = SNAKE;
+    }
 
-    mainGrid[6][10] = SNAKE;
-    mainGrid[7][10] = SNAKE;
-    mainGrid[8][10] = SNAKE;
+    for (int i = 6; i < 9; i++) {
+        mainGrid[i][10] = SNAKE;
+    }
 
     mainGrid[9][5] = APPLE;
-
     mainGrid[9][7] = HEAD;
-    mainGrid[9][8] = SNAKE;
-    mainGrid[9][9] = SNAKE;
-    mainGrid[9][10] = SNAKE;
 
+    for (int i = 8; i < 11; i++) {
+        mainGrid[9][i] = SNAKE;
+    }
+
+    //DRAW SCREEN DESIGN
     for (int y = 0; y < GRID_HEIGHT; y++) {
         for (int x = 0; x < GRID_WIDTH; x++) {
 
@@ -93,33 +70,45 @@ void DrawMainScreen(volatile char *VGA) {
 
             GridCellType gridType = mainGrid[y][x];
 
-            int color = WHITE;
-            if (gridType == EMPTY || gridType == APPLE) {
-                if ((pos.x + pos.y) % 2 == 0) {
-                    color = LIGHT_BROWN;
-                }
-                else {
-                    color = DARK_BROWN;
-                }
-            }
-            else if (gridType == SNAKE) {
-                color = GREEN;
-            }
-            else if (gridType == HEAD) {
-                color = DARK_GREEN;
-            }
-
-            Position pixelPos = GridToPixel(pos);
-            if (gridType == APPLE) {
-                DrawTileWithOutline(VGA, pixelPos.x, pixelPos.y, RED, color);
-            }
-            else {
-                DrawTile(VGA, pixelPos.x, pixelPos.y, color);
-            }
+            int color = GetColor(gridType, pos);
+            DrawGameTile(VGA, pos, gridType, color);
         }
     }
 }
 
+//Draw game tile
+void DrawGameTile(volatile char *VGA, Position pos, GridCellType gridType, int color) {
+    Position pixelPos = GridToPixel(pos);
+    if (gridType == APPLE) {
+        DrawTileWithOutline(VGA, pixelPos.x, pixelPos.y, RED, color);
+    }
+    else {
+        DrawTile(VGA, pixelPos.x, pixelPos.y, color);
+    }
+}
+
+//Get game tile color
+int GetColor(GridCellType gridType, Position pos) {
+    int color = WHITE;
+    if (gridType == EMPTY || gridType == APPLE) {
+        if ((pos.x + pos.y) % 2 == 0) {
+            color = LIGHT_BROWN;
+        }
+        else {
+            color = DARK_BROWN;
+        }
+    }
+    else if (gridType == SNAKE) {
+        color = GREEN;
+    }
+    else if (gridType == HEAD) {
+        color = DARK_GREEN;
+    }
+
+    return color;
+}
+
+//Draw a square
 void DrawTile(volatile char *VGA, int x, int y, int color) {
     for (int i = 0; i < SQUARE_SIZE; i++) {
         for (int j = 0; j < SQUARE_SIZE; j++) {
@@ -128,6 +117,7 @@ void DrawTile(volatile char *VGA, int x, int y, int color) {
     }
 }
 
+//Draw a square with an outline/border
 void DrawTileWithOutline(volatile char *VGA, int x, int y, int color, int outlineColor) {
     for (int i = 0; i < SQUARE_SIZE; i++) {
         for (int j = 0; j < SQUARE_SIZE; j++) {

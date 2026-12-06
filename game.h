@@ -3,8 +3,8 @@ Author: Vigor Andersson
 Edited 2026-12-05
 */
 
-#ifndef GAME
-#define GAME
+#ifndef GAME_H
+#define GAME_H
 
 extern int isRunning;
 
