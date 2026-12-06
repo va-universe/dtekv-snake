@@ -17,4 +17,6 @@ void RemoveApple(void);
 void SeedRandom(unsigned int s);
 
 void AddAppleToGrid(void);
+
+void ResetApple(void);
 #endif

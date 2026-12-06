@@ -28,6 +28,10 @@ static unsigned int NextRandom(void) {
 
 }
 
+void ResetApple(void) {
+    appleActive = 0;
+}
+
 // Spawn an apple at a random empty cell
 int SpawnApple(void) {
 
@@ -81,7 +85,7 @@ void RemoveApple(void) {
 }
 
 void AddAppleToGrid(void) {
-    if (IsInsideGrid(applePosition)) {
+    if (appleActive == 1 && IsInsideGrid(applePosition)) {
         SetGridType(APPLE, applePosition);
     }
 }

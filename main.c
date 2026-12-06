@@ -6,6 +6,7 @@ Edited 2026-12-05
 #include "game.h"
 #include "graphics.h"
 #include "input.h"
+#include "apples.h"
 
 #define TIMER_STATUS ((volatile int *) 0x04000020)
 #define TIMER_CONTROL ((volatile int *) 0x04000024)
@@ -20,6 +21,13 @@ void handle_interrupt(unsigned cause) {
         
 }
 
+unsigned int GetTimerCurrentValue(void) {
+    *(TIMER_STATUS + 4) = 0;
+    unsigned int lo = *(TIMER_STATUS + 4) & 0xFFFF;
+    unsigned int hi = *(TIMER_STATUS + 5) & 0xFFFF;
+    return (hi << 16) | lo;
+}
+
 static void InitTimer(void) {
     *TIMER_PERIODL = MOVE_PERIOD & 0xFFFF;
     *TIMER_PERIODH = MOVE_PERIOD >> 16;
@@ -30,12 +38,14 @@ int main() {
 
     volatile char *VGA = (volatile char*) 0x08000000;
 
+    InitTimer();
+
     while(1) {
 
+        SeedRandom(GetTimerCurrentValue());
         InitializeGame();
         InitInput();
-        InitTimer();
-
+        
         int ticks = 0;
 
         int runGame = 1;
