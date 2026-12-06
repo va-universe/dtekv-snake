@@ -39,6 +39,10 @@ void UpdateGame(void) {
             RemoveApple();
             SpawnApple();
         }
+
+        ClearGrid();
+        AddAppleToGrid();
+        AddSnakeToGrid();
     }
 }
 

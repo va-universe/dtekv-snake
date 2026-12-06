@@ -17,5 +17,8 @@ int IsInsideGrid(Position pos);
 Position GridToPixel(Position pos);
 
 GridCellType GetGridType(Position pos);
+void SetGridType(GridCellType gridType, Position pos);
+
+void ClearGrid(void);
 
 #endif

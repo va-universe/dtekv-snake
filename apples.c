@@ -79,3 +79,9 @@ void RemoveApple(void) {
         appleActive = 0;
     }
 }
+
+void AddAppleToGrid(void) {
+    if (IsInsideGrid(applePosition)) {
+        SetGridType(APPLE, applePosition);
+    }
+}

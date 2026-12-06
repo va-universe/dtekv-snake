@@ -10,11 +10,7 @@ GridCellType grid[GRID_HEIGHT][GRID_WIDTH];
 
 //Initialise every cell as EMPTY cell type
 void InitGrid(void) {
-    for (int y = 0; y < GRID_HEIGHT; y++) {
-        for (int x = 0; x < GRID_WIDTH; x++) {
-            grid[y][x] = EMPTY;
-        }
-    }
+    ClearGrid();
 }
 
 // Check if a position is inside the grid 
@@ -38,4 +34,16 @@ Position GridToPixel(Position pos) {
 
 GridCellType GetGridType(Position pos) {
     return grid[pos.y][pos.x];
+}
+
+void SetGridType(GridCellType gridType, Position pos) {
+    grid[pos.y][pos.x] = gridType;
+}
+
+void ClearGrid(void) {
+    for (int y = 0; y < GRID_HEIGHT; y++) {
+        for (int x = 0; x < GRID_WIDTH; x++) {
+            grid[y][x] = EMPTY;
+        }
+    }
 }

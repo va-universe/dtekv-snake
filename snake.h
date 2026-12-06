@@ -20,4 +20,6 @@ int GetSnakeLength(void);
 int IsSnakeOutsideGrid(void);
 int HasHitItself(void);
 
+void AddSnakeToGrid(void);
+
 #endif

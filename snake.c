@@ -106,3 +106,16 @@ int HasHitItself(void) {
 
     return 0;
 }
+
+void AddSnakeToGrid(void) {
+    for (int i = 0; i < length; i++) {
+        
+        Position pos;
+        pos.x = body[i].x;
+        pos.y = body[i].y;
+
+        if (IsInsideGrid(pos)) {
+            SetGridType(SNAKE, pos);
+        }
+    }
+}
