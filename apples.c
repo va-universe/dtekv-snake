@@ -21,7 +21,7 @@ void SeedRandom(unsigned int s) {
 }
 
 /*A Linear Congruential Generator, method for generating pseudo-random numbers, a and c are not random,
-they are numerical recipes*/
+they are numerical recipes https://en.wikipedia.org/wiki/Linear_congruential_generator*/
 static unsigned int NextRandom(void) {
 
     seed = seed * 1664525u + 1013904223u;
