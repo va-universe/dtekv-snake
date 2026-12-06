@@ -10,6 +10,7 @@ Edited 2026-12-05
 static Position body[MAX_LENGTH];
 static Direction direction;
 static int length;
+static int turnLocked = 0;
 
 // Initialize the snake's length and body
 void InitializeSnake(void) {
@@ -30,6 +31,7 @@ void InitializeSnake(void) {
 
 // Move the head and tail one tile
 void MoveSnake(void) {
+    turnLocked = 0;
 
     // MOVE TAIL
     for (int i = length - 1; i > 0; i--) {
@@ -61,7 +63,16 @@ void GrowSnake(void) {
 
 // Changes the snake's direction
 void SetSnakeDirection(Direction dir) {
+    if (turnLocked) {
+        return;
+    }
     direction = dir;
+    turnLocked = 1;
+}
+
+// Gets the snake's current direction
+Direction GetSnakeDirection(void) {
+    return direction;
 }
 
 // Returns the position of the snake body segment

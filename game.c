@@ -3,6 +3,7 @@ Author: Vigor Andersson
 Edited 2026-12-05
 */
 
+#include "game.h"
 #include "globals.h"
 #include "snake.h"
 #include "grid.h"
@@ -27,6 +28,7 @@ void UpdateGame(void) {
 
         if (IsSnakeOutsideGrid() || HasHitItself()) {
             EndGame();
+            return;
         }
 
         Position applePos = GetApplePosition();

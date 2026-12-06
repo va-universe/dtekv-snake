@@ -1,0 +1,44 @@
+#include "input.h"
+#include "snake.h"
+
+#define SW_ADDR  ((volatile int *) 0x04000010)
+#define BTN_ADDR ((volatile int *) 0x040000d0)
+
+static int prevButton = 0;
+
+static int GetSwitch0(void) { return (*SW_ADDR) & 1; }
+static int GetButton(void)  { return (*BTN_ADDR) & 1; }
+
+static Direction TurnLeft(Direction d) {
+    if (d == UP)    return LEFT;
+    if (d == LEFT)  return DOWN;
+    if (d == DOWN)  return RIGHT;
+    return UP;                       // RIGHT
+}
+
+static Direction TurnRight(Direction d) {
+    if (d == UP)    return RIGHT;
+    if (d == RIGHT) return DOWN;
+    if (d == DOWN)  return LEFT;
+    return UP;                       // LEFT
+}
+
+void InitInput(void) {
+    prevButton = GetButton();
+}
+
+void HandleInput(void) {
+    int button = GetButton();
+
+    // Only react on the press itself (0 -> 1), not while it's held
+    if (button && !prevButton) {
+        Direction current = GetSnakeDirection();
+        if (GetSwitch0()) {
+            SetSnakeDirection(TurnRight(current));
+        } else {
+            SetSnakeDirection(TurnLeft(current));
+        }
+    }
+
+    prevButton = button;
+}

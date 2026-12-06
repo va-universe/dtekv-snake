@@ -5,6 +5,7 @@ Edited 2026-12-05
 
 #include "globals.h"
 #include "grid.h"
+#include "graphics.h"
 
 void UpdateGraphics(volatile char *VGA) {
 
