@@ -9,7 +9,7 @@ Edited 2026-12-05
 //COLORS
 #define BLACK 0
 #define WHITE 250
-#define RED 223
+#define RED 224
 #define GREEN 29
 
 // GRID

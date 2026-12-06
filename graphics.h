@@ -10,6 +10,5 @@ Edited 2026-12-05
 
 void UpdateGraphics(volatile char *VGA);
 void DrawTile(volatile char *VGA, int x, int y, int color);
-void FillScreen(volatile char *VGA);
 
 #endif

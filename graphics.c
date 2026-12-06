@@ -40,11 +40,3 @@ void DrawTile(volatile char *VGA, int x, int y, int color) {
         }
     }
 }
-
-void FillScreen(volatile char *VGA) {
-    for(int i = 0; i < 320; i++) {
-        for(int j = 0; j < 240; j++) {
-            VGA[i*240 + j] = 0xAB;
-        }
-    }
-}
