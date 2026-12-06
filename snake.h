@@ -3,7 +3,8 @@ Author: Vigor Andersson
 Edited 2026-12-05
 */
 
-#ifndef SNAKE
+#ifndef SNAKE_H
+#define SNAKE_H
 
 #include "globals.h"
 
