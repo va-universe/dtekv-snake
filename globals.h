@@ -13,8 +13,8 @@ Edited 2026-12-05
 #define GREEN 29
 
 // GRID
-#define GRID_WIDTH 24
-#define GRID_HEIGHT 16
+#define GRID_WIDTH 16 //320 240
+#define GRID_HEIGHT 12
 #define SQUARE_SIZE 20
 
 // SNAKE

@@ -22,9 +22,11 @@ void InitializeGame(void) {
 void UpdateGame(void) {
     if (isRunning) {
 
-        //Input
-
         MoveSnake();
+
+        ClearGrid();
+        AddAppleToGrid();
+        AddSnakeToGrid();
 
         if (IsSnakeOutsideGrid() || HasHitItself()) {
             EndGame();
@@ -39,10 +41,6 @@ void UpdateGame(void) {
             RemoveApple();
             SpawnApple();
         }
-
-        ClearGrid();
-        AddAppleToGrid();
-        AddSnakeToGrid();
     }
 }
 

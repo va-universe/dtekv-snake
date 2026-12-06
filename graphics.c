@@ -36,7 +36,7 @@ void UpdateGraphics(volatile char *VGA) {
 void DrawTile(volatile char *VGA, int x, int y, int color) {
     for (int i = 0; i < SQUARE_SIZE; i++) {
         for (int j = 0; j < SQUARE_SIZE; j++) {
-            VGA[(y+i) * 240 + (x+j)] = color;
+            VGA[(y+i) * 320 + (x+j)] = color;
         }
     }
 }
