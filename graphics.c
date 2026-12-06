@@ -30,6 +30,9 @@ void UpdateGraphics(volatile char *VGA) {
             else if (gridType == SNAKE) {
                 color = GREEN;
             }
+            else if (gridType == HEAD) {
+                color = DARK_GREEN;
+            }
 
             Position pixelPos = GridToPixel(pos);
             if (gridType == APPLE) {
@@ -76,7 +79,7 @@ void DrawMainScreen(volatile char *VGA) {
 
     mainGrid[9][5] = APPLE;
 
-    mainGrid[9][7] = SNAKE;
+    mainGrid[9][7] = HEAD;
     mainGrid[9][8] = SNAKE;
     mainGrid[9][9] = SNAKE;
     mainGrid[9][10] = SNAKE;
@@ -101,6 +104,9 @@ void DrawMainScreen(volatile char *VGA) {
             }
             else if (gridType == SNAKE) {
                 color = GREEN;
+            }
+            else if (gridType == HEAD) {
+                color = DARK_GREEN;
             }
 
             Position pixelPos = GridToPixel(pos);

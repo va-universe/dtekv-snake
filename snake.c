@@ -115,7 +115,12 @@ void AddSnakeToGrid(void) {
         pos.y = body[i].y;
 
         if (IsInsideGrid(pos)) {
-            SetGridType(SNAKE, pos);
+            if (i == 0) {
+                SetGridType(HEAD, pos);
+            }
+            else {
+                SetGridType(SNAKE, pos);
+            }
         }
     }
 }

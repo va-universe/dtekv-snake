@@ -13,6 +13,7 @@ Edited 2026-12-05
 #define DARK_BROWN 136
 #define RED 224
 #define GREEN 29
+#define DARK_GREEN 16
 
 // GRID
 #define GRID_WIDTH 16 //320 240
@@ -40,6 +41,7 @@ typedef enum {
 typedef enum {
     EMPTY,
     SNAKE,
+    HEAD,
     APPLE
 } GridCellType;
 
