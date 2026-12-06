@@ -17,7 +17,7 @@ void UpdateGraphics(volatile char *VGA) {
 
             GridCellType gridType = GetGridType(pos);
 
-            int color = BLACK;
+            int color = WHITE;
             if (gridType == SNAKE) {
                 color = GREEN;
             }
@@ -25,16 +25,25 @@ void UpdateGraphics(volatile char *VGA) {
                 color = RED;
             }
 
-            DrawTile(VGA, x, y, color);
+            Position pixelPos = GridToPixel(pos);
+            DrawTile(VGA, pixelPos.x, pixelPos.y, color);
         }
     }
 
 }
 
 void DrawTile(volatile char *VGA, int x, int y, int color) {
-    for (int i = 0; i < 24; i++) {
-        for (int j = 0; j < 24; j++) {
-            VGA[(y+i) * 320 + (x+j)] = color;
+    for (int i = 0; i < SQUARE_SIZE; i++) {
+        for (int j = 0; j < SQUARE_SIZE; j++) {
+            VGA[(y+i) * 240 + (x+j)] = color;
+        }
+    }
+}
+
+void FillScreen(volatile char *VGA) {
+    for(int i = 0; i < 320; i++) {
+        for(int j = 0; j < 240; j++) {
+            VGA[i*240 + j] = 0xAB;
         }
     }
 }
