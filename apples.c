@@ -1,9 +1,10 @@
 /*
-Author: Teo Vesterlund Gallet
-Edited 2026-12-05
+Main Author: Teo Vesterlund Gallet
+Edited 2026-12-06
+
+AddAppleToGrid() function added by Vigor Andersson
 */
 
-#include <stdlib.h>
 #include "apples.h"
 #include "grid.h"
 

@@ -1,3 +1,8 @@
+/*
+Author: Teo Vesterlund Gallet
+Edited 2026-12-06
+*/
+
 #include "score.h"
 
 #define DISPLAY_BASE 0x04000050

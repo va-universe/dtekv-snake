@@ -1,6 +1,6 @@
 /*
 Author: Vigor Andersson
-Edited 2026-12-05
+Edited 2026-12-06
 */
 
 #ifndef GRAPHICS

@@ -1,6 +1,8 @@
 /*
-Author: Vigor Andersson & Teo Vesterlund Gallet
-Edited 2026-12-05
+Main Author: Vigor Andersson
+Edited 2026-12-06
+
+GridCellType section added by Teo Vesterlund Gallet
 */
 
 #ifndef GLOBALS

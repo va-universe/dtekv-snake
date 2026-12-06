@@ -1,3 +1,8 @@
+/*
+Author: Teo Vesterlund Gallet
+Edited 2026-12-06
+*/
+
 #include "input.h"
 #include "snake.h"
 

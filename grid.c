@@ -1,6 +1,8 @@
 /*
 Author: Teo Vesterlund Gallet
-Edited 2026-12-05
+Edited 2026-12-06
+
+Clear, set and get functions added by Vigor Andersson
 */
 
 #include "grid.h"

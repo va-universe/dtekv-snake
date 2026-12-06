@@ -1,6 +1,6 @@
 /*
 Author: Teo Vesterlund Gallet
-Edited 2026-12-05
+Edited 2026-12-06
 */
 
 #ifndef GRID_H

@@ -1,3 +1,8 @@
+/*
+Author: Teo Vesterlund Gallet
+Edited 2026-12-06
+*/
+
 #ifndef INPUT_H
 #define INPUT_H
 

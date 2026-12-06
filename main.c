@@ -1,6 +1,9 @@
 /*
-Author: Vigor Andersson
-Edited 2026-12-05
+Author: Vigor Andersson & Teo Vesterlund Gallet
+Edited 2026-12-06
+
+Timer features added by Teo Vesterlund Gallet
+Gameplay loop and main/restart screen functionality added by Vigor Andersson
 */
 
 #include "game.h"

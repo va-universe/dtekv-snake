@@ -1,6 +1,8 @@
 /*
 Author: Vigor Andersson
-Edited 2026-12-05
+Edited 2026-12-06
+
+Turn lock and set snake direction added by Teo Vesterlund Gallet
 */
 
 #include "snake.h"
