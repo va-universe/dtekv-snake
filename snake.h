@@ -4,7 +4,6 @@ Edited 2026-12-05
 */
 
 #ifndef SNAKE
-#define SNAKE
 
 #include "globals.h"
 
