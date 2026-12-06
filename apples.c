@@ -13,6 +13,21 @@ static Position applePosition;
 // If an apple currently exists
 static int appleActive = 0;
 
+static unsigned int seed = 12345;
+
+void SeedRandom(unsigned int s) {
+    seed = s;
+}
+
+/*A Linear Congruential Generator, method for generating pseudo-random numbers, a and c are not random,
+they are numerical recipes*/
+static unsigned int NextRandom(void) {
+
+    seed = seed * 1664525u + 1013904223u;
+    return seed >> 16;
+
+}
+
 // Spawn an apple at a random empty cell
 int SpawnApple(void) {
 
@@ -22,47 +37,32 @@ int SpawnApple(void) {
     }
 
     // Count available cells
-    int emptyCells = 0;
+    static Position emptyCells[GRID_WIDTH * GRID_HEIGHT];
+    int counter = 0;
 
     for (int y = 0; y < GRID_HEIGHT; y++) {
         for (int x = 0; x < GRID_WIDTH; x++) {
             if (grid[y][x] == EMPTY) {
-                emptyCells++;
+                emptyCells[counter].x = x;
+                emptyCells[counter].y = y;
+                counter++;
             }
         }
     }
 
     // No available cells
-    if (emptyCells == 0) {
+    if (counter == 0) {
         return 0;
     }
 
     // Choose a random empty cell
-    int randomCell = 83248823 % emptyCells; 
-    /* glöm inte kalla srand() i main.c när man initialiserar 
-    spelet, annars kommer man få samma position varje gång man kör
-    SpawnApple() */
+    int randomCell = NextRandom() % counter;
+    applePosition = emptyCells[randomCell];
 
-    // Find the randomly selected empty cell
-    for (int y = 0; y < GRID_HEIGHT; y++) {
-        for (int x = 0; x < GRID_WIDTH; x++) {
+    grid[applePosition.y][applePosition.x] = APPLE;
+    appleActive = 1;
 
-            if (grid[y][x] == EMPTY) {
-
-                if (randomCell == 0) {
-                    applePosition.x = x;
-                    applePosition.y = y;
-
-                    grid[y][x] = APPLE;
-                    appleActive = 1;
-
-                    return 1;
-                }
-                randomCell--;
-            }
-        }
-    }
-    return 0;
+    return 1;
 }
 
 

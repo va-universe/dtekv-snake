@@ -14,4 +14,7 @@ Position GetApplePosition(void);
 
 void RemoveApple(void);
 
+void SeedRandom(unsigned int s);
+
+void AddAppleToGrid(void);
 #endif
