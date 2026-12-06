@@ -14,6 +14,7 @@ void GrowSnake(void);
 void SetSnakeDirection(Direction dir);
 
 Position GetSnakePosition(int bodyIndex);
+Direction GetSnakeDirection(void);
 int GetSnakeLength(void);
 
 int IsSnakeOutsideGrid(void);
