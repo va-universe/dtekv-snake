@@ -45,10 +45,12 @@ static Direction TurnRight(Direction d) {
     return UP; // LEFT
 }
 
+//Initializes the input
 void InitializeInput(void) {
     prevButton = GetButton();
 }
 
+//Handles the control inputs
 void HandleInput(void) {
     int button = GetButton();
 
@@ -65,6 +67,7 @@ void HandleInput(void) {
     prevButton = button;
 }
 
+//Returns if the button was pressed for restarting the game
 int GetButtonToRestart(void) {
     int button = GetButton();
 

@@ -34,14 +34,17 @@ Position GridToPixel(Position pos) {
     return pixelPos;
 }
 
+//Return the grid type at that position in the grid
 GridCellType GetGridType(Position pos) {
     return grid[pos.y][pos.x];
 }
 
+//Set the grid type in the grid at the position
 void SetGridType(GridCellType gridType, Position pos) {
     grid[pos.y][pos.x] = gridType;
 }
 
+//Set all grid positions to EMPTY
 void ClearGrid(void) {
     for (int y = 0; y < GRID_HEIGHT; y++) {
         for (int x = 0; x < GRID_WIDTH; x++) {

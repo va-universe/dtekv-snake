@@ -87,6 +87,7 @@ int GetSnakeLength(void) {
     return length;
 }
 
+//Checks if the snake has gone outside the grid
 int IsSnakeOutsideGrid(void) {
     for (int i = 0; i < length; i++) {
         if (!IsInsideGrid(body[i])) {
@@ -97,6 +98,7 @@ int IsSnakeOutsideGrid(void) {
     return 0;
 }
 
+//Checks if the snake has hit itself
 int HasHitItself(void) {
     for (int i = 0; i < length; i++) {
         for (int j = 0; j < length; j++) {
@@ -109,6 +111,7 @@ int HasHitItself(void) {
     return 0;
 }
 
+//Adds entire snake tail and head to the grid
 void AddSnakeToGrid(void) {
     for (int i = 0; i < length; i++) {
         

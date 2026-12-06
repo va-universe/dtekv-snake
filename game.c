@@ -18,11 +18,15 @@ static int score;
 //Initializes the main features of the game
 void InitializeGame(void) {
 
+    //Initialize snake and game
     InitializeSnake();
     InitializeGrid();
+
+    //Initialize score
     score = 0;
     ShowScore(score);
 
+    //Add snake to grid
     AddSnakeToGrid();
 
     //Reset apples

@@ -11,6 +11,7 @@ static const unsigned char segments[10] = {
     192, 249, 164, 176, 153, 146, 130, 248, 128, 152 // 0-9 on the 7 segment display (got this from our submission in lab 3)
 };
 
+//Display score on board
 void ShowScore(int score) {
     int divider = 1;
     
