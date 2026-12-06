@@ -9,6 +9,6 @@ Edited 2026-12-05
 #include "globals.h"
 
 void UpdateGraphics(volatile char *VGA);
-void DrawTile(volatile char *VGA, int x, int y, int color);
+void DrawMainScreen(volatile char *VGA);
 
 #endif

@@ -37,10 +37,19 @@ static void InitTimer(void) {
 int main() {
 
     volatile char *VGA = (volatile char*) 0x08000000;
-
     InitTimer();
 
     while(1) {
+
+        DrawMainScreen(VGA);
+
+        while (1) {
+            if (!isRunning) {
+                if (GetButtonToRestart()) {
+                    break;
+                }
+            }
+        }
 
         SeedRandom(GetTimerCurrentValue());
         InitializeGame();
@@ -48,8 +57,7 @@ int main() {
         
         int ticks = 0;
 
-        int runGame = 1;
-        while(runGame) {
+        while(1) {
 
             HandleInput();
 
@@ -65,7 +73,7 @@ int main() {
 
             if (!isRunning) {
                 if (GetButtonToRestart()) {
-                    runGame = 0;
+                    break;
                 }
             }
         }

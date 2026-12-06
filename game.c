@@ -21,6 +21,8 @@ void InitializeGame(void) {
     ShowScore(score);
 
     AddSnakeToGrid();
+
+    RemoveApple();
     SpawnApple();
 
     isRunning = 1;
